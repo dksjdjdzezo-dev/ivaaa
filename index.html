@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivana ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+:root{--main:#ff4d6d}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#000;
+  color:#fff;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex}
+
+.btn{
+  padding:12px 26px;
+  border-radius:30px;
+  border:2px solid var(--main);
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+}
+.btn:hover{background:var(--main)}
+
+input{
+  padding:12px;
+  border-radius:15px;
+  border:1px solid var(--main);
+  background:transparent;
+  color:white;
+  width:80%;
+  max-width:300px;
+  text-align:center;
+  margin-top:10px;
+}
+
+.memory-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transform:scale(0.95);
+  transition:1s ease;
+}
+.memory-box.show{opacity:1;transform:scale(1)}
+
+.memory-img{
+  width:80vw;
+  max-width:260px;
+  border-radius:20px;
+  margin-bottom:15px;
+}
+
+.typing{
+  max-width:90%;
+  white-space:pre-line;
+  border-right:2px solid var(--main);
+  font-size:1rem;
+  line-height:1.8;
+}
+
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:.5;
+}
+
+.blackout{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  opacity:0;
+  pointer-events:none;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:2s;
+  flex-direction:column;
+}
+.final-name{
+  font-size:2.5rem;
+  color:var(--main);
+  opacity:0;
+  transition:2s;
+}
+</style>
+</head>
+<body>
+
+<div class="blackout" id="blackout">
+  <div class="final-name" id="finalName">Ivana ❤️</div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<!-- INTRO -->
+<div class="page active" id="p1">
+  <h1>Hey Ivana...</h1>
+  <button class="btn" onclick="next(2)">Start</button>
+</div>
+
+<div class="page" id="p2">
+  <h2>Today is not just a day...</h2>
+  <button class="btn" onclick="next(3)">Continue</button>
+</div>
+
+<div class="page" id="p3">
+  <h2>It's your birthday ❤️</h2>
+  <button class="btn" onclick="next(4)">Continue</button>
+</div>
+
+<!-- WISH -->
+<div class="page" id="p4">
+  <h2>🎂 Make a wish for Ivana</h2>
+  <input id="wishInput" placeholder="Type your wish...">
+  <button class="btn" onclick="goMemory()">Send wish ✨</button>
+</div>
+
+<!-- MEMORY -->
+<div class="page" id="p5">
+  <div class="memory-box" id="memoryBox">
+    <img id="memoryImg" class="memory-img">
+    <h2 id="memoryText"></h2>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div class="page" id="p6">
+  <div class="typing" id="text"></div>
+</div>
+
+<script>
+const music=document.getElementById("music")
+const blackout=document.getElementById("blackout")
+const finalName=document.getElementById("finalName")
+
+function next(id){
+  music.play().catch(()=>{})
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+  document.getElementById('p'+id).classList.add('active')
+}
+
+// WISH -> MEMORY
+function goMemory(){
+  const wish=document.getElementById("wishInput").value
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+  document.getElementById('p5').classList.add('active')
+
+  showMemory(0,wish)
+}
+
+const memories=[
+  {img:"https://files.catbox.moe/0vze1q.jpg",text:"2013 — The beginning of you ❤️"},
+  {img:"https://files.catbox.moe/1vd1sp.jpg",text:"2026 — My queen 👑"}
+]
+
+function showMemory(i,wish=""){
+  const box=document.getElementById("memoryBox")
+  const img=document.getElementById("memoryImg")
+  const txt=document.getElementById("memoryText")
+
+  box.classList.remove("show")
+
+  setTimeout(()=>{
+    img.src=memories[i].img
+    txt.innerText=memories[i].text
+    box.classList.add("show")
+  },500)
+
+  if(i===0){
+    setTimeout(()=>showMemory(1,wish),2200)
+  }else{
+    setTimeout(()=>goLetter(wish),2200)
+  }
+}
+
+// LETTER
+function goLetter(wish){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+  document.getElementById('p6').classList.add('active')
+
+const message=`My Ivana...\n\nToday is your birthday... and it means everything to me.\n\nYour wish was: "${wish || 'no wish written'}"\n\nFrom January 1st... everything started between us.\nDistance never changed anything.\n\nYou became my comfort, my peace, my person.\n\n"أُحِبُّكِ حُبًّا لَا يُقَاسُ بِمَسَافَةٍ"\n\nI don’t want temporary moments... I want real life with you.\n\nBirthdays together... life together... everything together.\n\nHappy birthday my Ivana ❤️\n\nMilujem ťa ❤️`
+
+let i=0
+function type(){
+  if(i<message.length){
+    document.getElementById('text').innerHTML+=message[i++]
+    setTimeout(type,30)
+  }else final()
+}
+
+function final(){
+  setTimeout(()=>{
+    blackout.style.opacity=1
+    blackout.style.pointerEvents="all"
+    setTimeout(()=>finalName.style.opacity=1,1500)
+  },1500)
+}
+
+type()
+}
+
+// stars
+for(let s=0;s<60;s++){
+  let d=document.createElement('div')
+  d.className='star'
+  d.style.top=Math.random()*100+'vh'
+  d.style.left=Math.random()*100+'vw'
+  document.body.appendChild(d)
+}
+</script>
+
+</body>
+</html>
